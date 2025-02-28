@@ -22,17 +22,12 @@
     "build": "react-scripts build",
     "test": "react-scripts test",
     "eject": "react-scripts eject",
-    "eslint": "eslint --ext .ts --ext .tsx src",
+    "eslint": "eslint src",
     "eslint:fix": "eslint --fix src",
     "prepare": "husky",
     "test:nowatch": "react-scripts test --watchAll=false",
-    "prepublish": "npm run eslint:fix"
-  },
-  "eslintConfig": {
-    "extends": [
-      "react-app",
-      "react-app/jest"
-    ]
+    "prepublish": "npm run eslint:fix",
+    "format": "prettier --write ."
   },
   "browserslist": {
     "production": [

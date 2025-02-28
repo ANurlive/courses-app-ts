@@ -1,1 +1,3 @@
-"npm run prepublish" 
+# #!/bin/sh
+# . "$(dirname ".husky")/_/husky.sh"
+npm run prepublish 
