@@ -1,0 +1,12 @@
+button {
+    min-width: 61px;
+    max-width: 286px;
+    height: 50px;
+    background-color: rgba(0, 114, 152, 1);
+    color: white;
+    font-weight: 700;
+    border-radius: 4px;
+    text-transform: uppercase;
+    border: none;
+    flex-grow: 0;
+}

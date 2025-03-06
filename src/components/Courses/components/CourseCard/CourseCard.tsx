@@ -1,0 +1,55 @@
+import React from 'react';
+import styles from './CourseCard.module.css';
+import { mockedCoursesList, mockedAuthorsList } from '../../../../constants';
+import { Button } from 'src/components/Button/Button';
+import {
+	CourseDataType,
+	AuthorType,
+	CourseCardPropsType,
+} from '../../../../types/CourseData';
+import convertMinsToHours from 'src/helpers/getCourseDuration';
+import formatCreationDate from 'src/helpers/formatCreationDate';
+
+export const CourseCard: React.FC<CourseCardPropsType> = ({ id }) => {
+	let targetCourse: CourseDataType = mockedCoursesList.find(
+		(course: CourseDataType) => course.id === id
+	);
+	let authors: string = targetCourse.authors
+		.map(
+			(authorID) =>
+				mockedAuthorsList.find((author: AuthorType) => {
+					return author.id === authorID;
+				}).name
+		)
+		.join(', ');
+
+	return (
+		<div className={styles.courseCard}>
+			<h3 className={styles.courseCard__title}>{targetCourse.title}</h3>
+			<div className={styles.courseCard__info}>
+				<div className={styles.courseCard__description}>
+					{targetCourse.description}
+				</div>
+				<div className={styles.courseCard__interaction}>
+					<div className={styles['courseCard__interaction-data']}>
+						<span>
+							<b>Authors:</b>
+							{authors}
+						</span>
+						<span>
+							<b>Duration:</b>
+							{convertMinsToHours(targetCourse.duration)}
+						</span>
+						<span>
+							<b>Created:</b>
+							{formatCreationDate(targetCourse.creationDate)}
+						</span>
+					</div>
+					<div className={styles['courseCard__interaction-buttons']}>
+						<Button>Show course</Button>
+					</div>
+				</div>
+			</div>
+		</div>
+	);
+};

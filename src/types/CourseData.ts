@@ -1,0 +1,16 @@
+export interface CourseDataType {
+	id?: string;
+	title?: string;
+	description?: string;
+	creationDate?: string;
+	duration?: number;
+	authors?: string[];
+}
+export interface AuthorType {
+	id: string;
+	name: string;
+}
+
+export interface CourseCardPropsType {
+	id: string;
+}

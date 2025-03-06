@@ -1,0 +1,45 @@
+.courseInfo {
+    display: flex;
+    flex-direction: column;
+    width: 90%;
+
+}
+.courseInfo h1 {
+    align-self: flex-start;
+}
+.courseInfo__card {
+    align-self: center;
+    flex-grow: 1;
+    /* width: auto; */
+    margin: 24px 0 46px 0;
+    display: flex;
+    padding: 53px 64px;
+    justify-content: space-between;
+    align-items: center;
+    gap: 32px;
+    height: auto;
+    border-radius: 4px;
+    border: 2px solid rgba(207, 207, 207, 1);
+    background-color: white;
+    
+}
+.courseInfo__card-desc {
+    display: flex;
+    flex-direction: column;
+   width: 48%;
+}
+.courseInfo .vertLine {
+    height: 203px;
+    width: 1px;
+    background-color: rgba(207, 207, 207, 1);
+}
+.courseInfo__card-data {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    height: 80%;
+
+}
+.courseInfo button {
+    align-self: flex-end;
+}
