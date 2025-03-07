@@ -32,21 +32,25 @@ export const CourseCard: React.FC<CourseCardPropsType> = ({ id }) => {
 				</div>
 				<div className={styles.courseCard__interaction}>
 					<div className={styles['courseCard__interaction-data']}>
-						<span>
-							<b>Authors:</b>
+						<span className={styles['courseCard__interaction-data-authors']}>
+							<b>Authors: </b>
 							{authors}
 						</span>
 						<span>
-							<b>Duration:</b>
+							<b>Duration: </b>
 							{convertMinsToHours(targetCourse.duration)}
 						</span>
 						<span>
-							<b>Created:</b>
+							<b>Created: </b>
 							{formatCreationDate(targetCourse.creationDate)}
 						</span>
 					</div>
 					<div className={styles['courseCard__interaction-buttons']}>
-						<Button>Show course</Button>
+						<Button className={styles['courseCard__interaction-textButton']}>
+							Show course
+						</Button>
+						<Button content='trash' />
+						<Button content='edit' />
 					</div>
 				</div>
 			</div>

@@ -4,13 +4,16 @@ import { Button } from 'src/components/Button/Button';
 
 const SearchBar = () => {
 	return (
-		<div className={styles.searchBar}>
-			<form action=''>
-				<input type='text' />
-				<label htmlFor=''></label>
-				<Button>Search</Button>
-			</form>
-		</div>
+		<form action='' className={styles.searchBar}>
+			<input
+				type='text'
+				className={styles.searchBar__input}
+				placeholder='Input text'
+				id='searchInput'
+			/>
+			{/* <label htmlFor=''></label> */}
+			<Button className={styles.searchBar__button}>Search</Button>
+		</form>
 	);
 };
 
