@@ -46,11 +46,14 @@ export const CourseCard: React.FC<CourseCardPropsType> = ({ id }) => {
 						</span>
 					</div>
 					<div className={styles['courseCard__interaction-buttons']}>
-						<Button className={styles['courseCard__interaction-textButton']}>
+						<Button
+							buttonType='button'
+							className={styles['courseCard__interaction-textButton']}
+						>
 							Show course
 						</Button>
-						<Button content='trash' />
-						<Button content='edit' />
+						<Button content='trash' buttonType='button' />
+						<Button content='edit' buttonType='button' />
 					</div>
 				</div>
 			</div>

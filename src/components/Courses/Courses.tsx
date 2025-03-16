@@ -21,7 +21,7 @@ const Courses = () => {
 	return (
 		<div className={styles.courses}>
 			<SearchBar />
-			<Button>Add new course</Button>
+			<Button buttonType='button'>Add new course</Button>
 			<CourseList />
 		</div>
 	);

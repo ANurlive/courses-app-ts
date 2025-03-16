@@ -9,4 +9,9 @@ button {
     text-transform: uppercase;
     border: none;
     flex-grow: 0;
+    padding: 0 5px;
+    text-align: center;
 }
+
+
+

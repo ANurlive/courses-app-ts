@@ -1,0 +1,25 @@
+.registration {
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+    align-self: center;
+    align-items: center;
+}
+.registration__title {
+    margin: 0;
+}
+.registration__form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    background-color: rgba(255, 255, 255, 1);
+    padding: 77px 149px 61px 150px;
+    margin: 0;
+}
+.registration__button {
+    width: 286px;
+}
+
+.registration__note {
+    align-content: start;
+}

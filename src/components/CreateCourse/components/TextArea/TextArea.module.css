@@ -1,0 +1,38 @@
+.textAreaContainer {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin: 0;
+    padding: 0;
+}
+.textArea__label {
+    margin: 0;
+    /* align-self: self-start; */
+    font-weight: 700;
+}
+
+.textArea__input {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 13px 16px;
+    width: 100%;
+    height: auto;
+    border: 1px solid rgba(207, 207, 207, 1);
+    border-radius: 4px;
+    padding: 0;
+    flex-grow: 1;
+
+}
+.textArea__input::placeholder {
+    color: rgba(207, 207, 207, 1);
+}
+
+.textArea--error {
+    border-color: rgba(255, 0, 0, 1);
+}
+
+.errorMessage {
+
+    color: rgba(255, 0, 0, 1)
+}
+

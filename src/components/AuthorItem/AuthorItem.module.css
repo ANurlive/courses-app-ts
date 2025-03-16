@@ -1,0 +1,11 @@
+.authorItem__container {
+    display: flex;
+    gap: 10px;
+    margin: 16px 5px;
+}
+
+
+.buttonForAuthorItem {
+    /* background-color: transparent; */
+    all: unset;
+}

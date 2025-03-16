@@ -7,9 +7,11 @@ import convertMinsToHours from 'src/helpers/getCourseDuration';
 import { Button } from '../Button/Button';
 
 const CourseInfo: React.FC<CourseDataType> = ({ id }) => {
+	// useMemo
 	let targetCourse: CourseDataType = mockedCoursesList.find(
 		(course: CourseDataType) => course.id === id
 	);
+	//useMemo
 	let authors: string = targetCourse.authors
 		.map(
 			(authorID) =>
@@ -57,7 +59,7 @@ const CourseInfo: React.FC<CourseDataType> = ({ id }) => {
 					</span>
 				</div>
 			</div>
-			<Button>Back</Button>
+			<Button buttonType='button'>Back</Button>
 		</div>
 	);
 };

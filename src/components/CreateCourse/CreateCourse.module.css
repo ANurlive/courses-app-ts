@@ -1,0 +1,67 @@
+.createCourse-form {
+    display: flex;
+    flex-direction: column;
+    max-width: 1104px;
+    min-width: 900px;
+    margin: 57px auto;
+}
+.createCourse__title {
+    align-self: flex-start;
+    margin: 0;
+}
+.createCourse__blank {
+    background-color: rgba(255, 255, 255, 1);
+    width: 100%;
+    min-height: 825px;
+    padding: 42px 80px;
+}
+.createCourse__blank-inputTitle {
+    width: 100%;
+    margin: 43px 0;
+}
+.createCourse__blank-desc {
+    width: 100%;
+    min-height: 152px;
+    resize: vertical;
+}
+.createCourse__blank-duration-container {
+    display: flex;
+    align-items: flex-end;
+    gap: 16px;
+}
+.createCourse__blank-duration-container span {
+    align-self: center;
+}
+.authorsSection {
+    display: flex;
+    justify-content: space-between;
+    gap: 50px;
+}
+.createCourse__blank-authors-container {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 2;
+
+}
+
+.createCourse__blank-courseAuthors {
+flex-grow: 1;
+}
+.createCourse__blank-inputAuthor {
+    display: flex;
+    align-items: end;
+    gap: 16px;
+}
+
+.createCourse__buttonCreateAuthor {
+    width: 185px;
+    align-self: center;
+}
+.createCourse__buttons {
+    align-self: flex-end;
+    display: flex;
+    gap: 20px;
+}
+.createCourse__buttonCancel, .createCourse__buttonCreateCourse {
+    width: 185px;
+}

@@ -1,6 +1,6 @@
 import globals from 'globals';
 import eslintJs from '@eslint/js';
-import tseslint from 'typescript-eslint';
+import { configs as tseslint } from 'typescript-eslint'; // в новых версиях конфиги напрямую не передаются
 import pluginReact from 'eslint-plugin-react';
 import pluginPrettier from 'eslint-plugin-prettier';
 import parser from '@typescript-eslint/parser';
@@ -25,7 +25,7 @@ export default [
 		},
 		rules: {
 			...eslintJs.configs.recommended.rules,
-			...tseslint.configs.recommended.rules,
+			...tseslint.recommended.rules,
 			...pluginReact.configs.flat.recommended.rules,
 			...pluginPrettier.configs.recommended.rules,
 			'prettier/prettier': [

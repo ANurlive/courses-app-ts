@@ -12,7 +12,9 @@ const SearchBar = () => {
 				id='searchInput'
 			/>
 			{/* <label htmlFor=''></label> */}
-			<Button className={styles.searchBar__button}>Search</Button>
+			<Button buttonType='button' className={styles.searchBar__button}>
+				Search
+			</Button>
 		</form>
 	);
 };
