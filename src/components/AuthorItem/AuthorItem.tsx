@@ -1,7 +1,7 @@
 import React from 'react';
 import styles from './AuthorItem.module.css';
 import { Button } from '../Button/Button';
-const nameee = 2;
+
 type AuthorItemPropsType = {
 	authorName: string;
 	buttonContent: 'plus' | 'remove';

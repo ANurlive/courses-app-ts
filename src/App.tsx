@@ -9,6 +9,7 @@ import Input from './components/Input/Input';
 import Registration from './components/Registration/Registration';
 import Login from './components/Login/Login';
 import CreateCourse from './components/CreateCourse/CreateCourse';
+import Courses from './components/Courses/Courses';
 
 function App() {
 	return (
@@ -31,6 +32,7 @@ function App() {
 			<Registration />
 			<Login />
 			<CreateCourse />
+			<Courses />
 		</div>
 	);
 }

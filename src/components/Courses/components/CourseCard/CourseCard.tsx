@@ -9,12 +9,13 @@ import {
 } from '../../../../types/CourseData';
 import convertMinsToHours from 'src/helpers/getCourseDuration';
 import formatCreationDate from 'src/helpers/formatCreationDate';
+import { useAuth } from 'src/AuthContext';
 
 export const CourseCard: React.FC<CourseCardPropsType> = ({ id }) => {
-	let targetCourse: CourseDataType = mockedCoursesList.find(
+	const targetCourse: CourseDataType = mockedCoursesList.find(
 		(course: CourseDataType) => course.id === id
 	);
-	let authors: string = targetCourse.authors
+	const authors: string = targetCourse.authors
 		.map(
 			(authorID) =>
 				mockedAuthorsList.find((author: AuthorType) => {
@@ -22,6 +23,8 @@ export const CourseCard: React.FC<CourseCardPropsType> = ({ id }) => {
 				}).name
 		)
 		.join(', ');
+	const { isAuthenticated } = useAuth();
+	console.log(isAuthenticated);
 
 	return (
 		<div className={styles.courseCard}>
@@ -52,8 +55,12 @@ export const CourseCard: React.FC<CourseCardPropsType> = ({ id }) => {
 						>
 							Show course
 						</Button>
-						<Button content='trash' buttonType='button' />
-						<Button content='edit' buttonType='button' />
+						{isAuthenticated ? (
+							<div className={styles.buttonsForUsers}>
+								<Button content='trash' buttonType='button' />
+								<Button content='edit' buttonType='button' />
+							</div>
+						) : null}
 					</div>
 				</div>
 			</div>

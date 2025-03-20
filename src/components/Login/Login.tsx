@@ -3,6 +3,7 @@ import styles from './Login.module.css';
 import Input from '../Input/Input';
 import { Button } from '../Button/Button';
 import { FormDataType } from 'src/types/FormData';
+import { Link } from 'react-router-dom';
 
 const Login = () => {
 	const [formData, setFormData] = useState<FormDataType>({
@@ -61,7 +62,8 @@ const Login = () => {
 				<p className={styles.login__note}>
 					If you do not have an account you may
 					<a href='#'>
-						<b> Registration</b>
+						{/* <b> Registration</b> */}
+						<Link to='./Registration'>Registration</Link>
 					</a>
 				</p>
 			</form>

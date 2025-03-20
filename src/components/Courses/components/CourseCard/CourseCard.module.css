@@ -1,6 +1,6 @@
 .courseCard {
     display: flex;
-    margin: 0 auto;
+    margin: 33px auto;
     padding: 21px 44px 35px 31px;
     flex-direction: column;
     height: auto;
@@ -22,7 +22,8 @@
     align-items: start;
 }
 .courseCard__description {
-    max-width: 677px;
+    /* max-width: 800px; */
+    flex-grow: 1;
 }
 .courseCard__interaction {
     display: flex;
@@ -41,8 +42,13 @@
 }
 .courseCard__interaction-buttons {
     display: flex;
-    gap: 6px;
+    gap: 11px;
     align-items: center;
+    min-width: 324px;
+}
+.buttonsForUsers {
+    display: flex;
+    gap: 10px;
 }
 .courseCard__interaction-textButton {
     width: 180px;
