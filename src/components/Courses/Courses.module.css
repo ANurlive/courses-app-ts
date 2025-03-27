@@ -2,6 +2,9 @@
     display: flex;
     flex-direction: column;
 }
+.header {
+    margin-bottom: 74px;
+}
 
 .searchBarContainer {
     display: flex;

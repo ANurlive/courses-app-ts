@@ -1,6 +1,7 @@
 .login {
     display: flex;
     flex-direction: column;
+    justify-content: center;
     gap: 36px;
     align-self: center;
     align-items: center;
@@ -15,6 +16,7 @@
     background-color: rgba(255, 255, 255, 1);
     padding: 77px 149px 61px 150px;
     margin: 0;
+    border: 1px solid #CFCFCF;
 }
 .login__button {
     width: 286px;

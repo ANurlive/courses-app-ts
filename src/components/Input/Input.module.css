@@ -19,7 +19,7 @@
     height: 50px;
     border: 1px solid rgba(207, 207, 207, 1);
     border-radius: 4px;
-    padding: 0;
+    padding: 16px;
 
 }
 .input::placeholder {
@@ -32,7 +32,7 @@
 
 .errorMessage-off {
     color: rgba(255, 0, 0, 1);
-    min-height: 14px;
+    min-height: 20px;
     visibility: hidden;
     /* display: none; */
 }

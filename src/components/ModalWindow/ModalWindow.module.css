@@ -1,0 +1,29 @@
+.darkBackground {
+    background-color: rgba(0, 0, 0, 0.5);
+    position: fixed;
+    top: 0; 
+    left: 0; 
+    width: 100vw; 
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1;
+}
+
+.modalWindow {
+    display: flex;
+    flex-direction: column;
+    row-gap: 60px;
+    width: 500px;
+    min-height: 300px;
+    padding: 70px 80px;
+    background-color: #FFFFFF;
+}
+.questionContainer {
+    font-size: 1rem;
+}
+.buttonsContainer {
+    display: flex;
+    column-gap: 20px;
+}

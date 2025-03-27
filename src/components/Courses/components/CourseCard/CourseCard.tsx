@@ -10,6 +10,7 @@ import {
 import convertMinsToHours from 'src/helpers/getCourseDuration';
 import formatCreationDate from 'src/helpers/formatCreationDate';
 import { useAuth } from 'src/AuthContext';
+import { useNavigate } from 'react-router-dom';
 
 export const CourseCard: React.FC<CourseCardPropsType> = ({ id }) => {
 	const targetCourse: CourseDataType = mockedCoursesList.find(
@@ -25,9 +26,19 @@ export const CourseCard: React.FC<CourseCardPropsType> = ({ id }) => {
 		.join(', ');
 	const { isAuthenticated } = useAuth();
 	console.log(isAuthenticated);
-
+	const navigate = useNavigate();
+	const handleCardButtonsClick = (
+		event: React.MouseEvent<HTMLElement> | React.TouchEvent<HTMLElement>
+	) => {
+		console.dir(event.currentTarget.dataset.courseId);
+		navigate(`/courses/${event.currentTarget.dataset.courseId}`);
+	};
 	return (
-		<div className={styles.courseCard}>
+		<div
+			className={styles.courseCard}
+			data-course-id={id}
+			onClick={handleCardButtonsClick}
+		>
 			<h3 className={styles.courseCard__title}>{targetCourse.title}</h3>
 			<div className={styles.courseCard__info}>
 				<div className={styles.courseCard__description}>

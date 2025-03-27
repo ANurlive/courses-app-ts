@@ -2,7 +2,8 @@ import React, { createContext, useContext, useState } from 'react';
 
 type AuthContextType = {
 	isAuthenticated: boolean;
-	login: () => void;
+	//eslint-disable-next-line no-unused-vars
+	login: (name: string) => void;
 	logout: () => void;
 };
 const AuthContext = createContext<AuthContextType | null>(null);
@@ -15,13 +16,15 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
 	const [isAuthenticated, setIsAuthenticated] = useState<boolean>(() => {
 		return localStorage.getItem('isAuthenticated') === 'true';
 	});
-	const login = () => {
+	const login = (name: string) => {
 		setIsAuthenticated(true);
 		localStorage.setItem('isAuthenticated', 'true');
+		localStorage.setItem('userName', name);
 	};
 	const logout = () => {
 		setIsAuthenticated(false);
 		localStorage.removeItem('isAuthenticated');
+		localStorage.removeItem('userName');
 	};
 
 	return (

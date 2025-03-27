@@ -6,6 +6,8 @@ import { mockedCoursesList } from 'src/constants';
 import { CourseCard } from './components/CourseCard/CourseCard';
 import { useAuth } from 'src/AuthContext';
 import { debounce } from 'lodash';
+import { Header } from '../Header/Header';
+import { useNavigate } from 'react-router-dom';
 
 const CourseList: React.FC<{ inputValue: string }> = ({ inputValue }) => {
 	const changeableCourseList = [...mockedCoursesList];
@@ -32,11 +34,9 @@ const CourseList: React.FC<{ inputValue: string }> = ({ inputValue }) => {
 };
 
 const Courses = () => {
-	const { isAuthenticated, login, logout } = useAuth();
+	const { isAuthenticated } = useAuth();
 	const [inputValue, setInputValue] = useState<string>('');
-	login();
-	logout();
-
+	const navigate = useNavigate();
 	const handleSearch = debounce((query: string) => {
 		setInputValue(query);
 	}, 1000);
@@ -45,18 +45,28 @@ const Courses = () => {
 		const { value } = event.target;
 		handleSearch(value);
 	};
+	const handleClickAddCourse = () => {
+		navigate('./add');
+	};
 	return (
-		<div className={styles.courses}>
-			<div className={styles.searchBarContainer}>
-				<SearchBar changeHandler={changeHandler} />
-				{isAuthenticated ? (
-					<Button buttonType='button' className={styles.addNewCourseButton}>
-						Add new course
-					</Button>
-				) : null}
-			</div>
+		<div className='container-wide'>
+			<Header className={styles.header} />
+			<div className={`${styles.courses} container`}>
+				<div className={styles.searchBarContainer}>
+					<SearchBar changeHandler={changeHandler} />
+					{isAuthenticated ? (
+						<Button
+							buttonType='button'
+							className={styles.addNewCourseButton}
+							onClickhandler={handleClickAddCourse}
+						>
+							Add new course
+						</Button>
+					) : null}
+				</div>
 
-			<CourseList inputValue={inputValue} />
+				<CourseList inputValue={inputValue} />
+			</div>
 		</div>
 	);
 };

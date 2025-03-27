@@ -1,14 +1,63 @@
 import styles from './Header.module.css';
-import React from 'react';
+import React, { useState } from 'react';
 import { Logo } from './components/Logo/Logo';
 import { Button } from '../Button/Button';
+import { useAuth } from 'src/AuthContext';
+import { useNavigate } from 'react-router-dom';
+import ModalWindow from '../ModalWindow/ModalWindow';
 
-export const Header: React.FC<{ className?: string }> = ({ className }) => {
+type HeaderPropsType = {
+	className?: string;
+	hideNameAndButton?: boolean;
+};
+
+export const Header: React.FC<HeaderPropsType> = ({
+	className,
+	hideNameAndButton = false,
+}) => {
+	const { isAuthenticated, logout } = useAuth();
+	const navigate = useNavigate();
+	const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
+	const yesButtonHandler = () => {
+		logout();
+		navigate('/');
+		localStorage.removeItem('userToken');
+	};
+	const handleButtonClick = (
+		event:
+			| React.MouseEvent<HTMLButtonElement>
+			| React.TouchEvent<HTMLButtonElement>
+	) => {
+		console.dir(event.currentTarget.innerText);
+		if (event.currentTarget.textContent?.toLowerCase() === 'logout') {
+			setIsModalOpen(true);
+		} else if (event.currentTarget.textContent?.toLowerCase() === 'login') {
+			navigate('/login');
+		}
+	};
 	return (
 		<header className={`${styles.header} ${className || ''}`}>
 			<Logo className={styles.header__logo}></Logo>
-			<Button className={styles.header__button}>Login</Button>
+			{!hideNameAndButton ? (
+				<div className='header-name-button'>
+					{isAuthenticated ? (
+						<span className='userName'>{localStorage.getItem('userName')}</span>
+					) : null}
+					<Button
+						onClickhandler={handleButtonClick}
+						className={styles.header__button}
+					>
+						{isAuthenticated ? 'Logout' : 'Login'}
+					</Button>
+				</div>
+			) : null}
+			<ModalWindow
+				isOpen={isModalOpen}
+				quitHandler={() => setIsModalOpen(false)}
+				yesButtonHandler={yesButtonHandler}
+			>
+				<span>Are you sure to logout?</span>
+			</ModalWindow>
 		</header>
-	); //стоит ли для манипуляции положением кнопки поместить его в контейнер отдельный
-	// с классом и дальше работаю с этим классом. Или как то предусмотреть передачу дополнительного стиля в компонент
+	);
 };

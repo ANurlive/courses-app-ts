@@ -19,7 +19,7 @@
     height: auto;
     border: 1px solid rgba(207, 207, 207, 1);
     border-radius: 4px;
-    padding: 0;
+    padding: 16px;
     flex-grow: 1;
 
 }
