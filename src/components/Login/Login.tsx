@@ -3,7 +3,7 @@ import styles from './Login.module.css';
 import Input from '../Input/Input';
 import { Button } from '../Button/Button';
 import { FormDataType } from 'src/types/FormData';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, Navigate, useNavigate } from 'react-router-dom';
 import { useAuth } from 'src/AuthContext';
 import { Header } from '../Header/Header';
 
@@ -13,7 +13,7 @@ const Login = () => {
 		password: '',
 	});
 	const [errors, setErrors] = useState<FormDataType>({});
-	const { login } = useAuth();
+	const { login, isAuthenticated } = useAuth();
 	const navigate = useNavigate();
 
 	const validateFormData = (): boolean => {
@@ -61,7 +61,9 @@ const Login = () => {
 			}
 		}
 	};
-
+	if (isAuthenticated) {
+		return <Navigate to='/courses' />;
+	}
 	return (
 		<div className='container-wide'>
 			<Header hideNameAndButton={true} />

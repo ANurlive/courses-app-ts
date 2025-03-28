@@ -20,7 +20,7 @@ export const Header: React.FC<HeaderPropsType> = ({
 	const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
 	const yesButtonHandler = () => {
 		logout();
-		navigate('/');
+		navigate('/login');
 		localStorage.removeItem('userToken');
 	};
 	const handleButtonClick = (
@@ -38,19 +38,24 @@ export const Header: React.FC<HeaderPropsType> = ({
 	return (
 		<header className={`${styles.header} ${className || ''}`}>
 			<Logo className={styles.header__logo}></Logo>
-			{!hideNameAndButton ? (
-				<div className='header-name-button'>
-					{isAuthenticated ? (
-						<span className='userName'>{localStorage.getItem('userName')}</span>
-					) : null}
-					<Button
-						onClickhandler={handleButtonClick}
-						className={styles.header__button}
-					>
-						{isAuthenticated ? 'Logout' : 'Login'}
-					</Button>
-				</div>
-			) : null}
+			<div className={styles['header-name-button']}>
+				{!hideNameAndButton && (
+					<>
+						{isAuthenticated && (
+							<span className={styles.userName}>
+								{localStorage.getItem('userName')}
+							</span>
+						)}
+						<Button
+							onClickhandler={handleButtonClick}
+							className={styles.header__button}
+						>
+							{isAuthenticated ? 'Logout' : 'Login'}
+						</Button>
+					</>
+				)}
+			</div>
+
 			<ModalWindow
 				isOpen={isModalOpen}
 				quitHandler={() => setIsModalOpen(false)}

@@ -15,7 +15,6 @@ function App() {
 			<Route path='/login' element={<Login />} />
 			<Route path='/registration' element={<Registration />} />
 			{/* <Route path='/' element={<Courses />} /> */}
-			<Route path='/courses' element={<Courses />} />
 			<Route path='/courses/add' element={<CreateCourse />} />
 			<Route path='/courses' element={<Courses />} />
 			<Route path='/courses/:courseId' element={<CourseInfo />} />
