@@ -19,7 +19,7 @@ const EmptyCourseList: React.FC = () => {
 				</Button>
 			) : (
 				<p style={{ color: 'red' }}>
-					You don't have permissions to create a course. Please log in as ADMIN
+					You don’t have permissions to create a course. Please log in as ADMIN
 				</p>
 			)}
 		</div>

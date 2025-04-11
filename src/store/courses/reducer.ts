@@ -1,6 +1,4 @@
 import { CourseDataType } from 'src/types/CourseData';
-
-import { CoursesActionType, CoursesAction } from './types';
 import { createSlice } from '@reduxjs/toolkit';
 import { fetchCoursesThunk } from './thunk';
 

@@ -1,4 +1,4 @@
-import React, { SyntheticEvent, useReducer } from 'react';
+import React, { useReducer } from 'react';
 import styles from './CourseForm.module.css';
 import Input from '../Input/Input';
 import getCourseDuration from 'src/helpers/getCourseDuration';
@@ -109,7 +109,7 @@ const reducer = (formState: FormStateType, action: ActionType) => {
 };
 
 const CreateCourse = () => {
-	const courses = useSelector((state: RootState) => state.courses);
+	// const courses = useSelector((state: RootState) => state.courses);
 	const authorsList = useSelector((state: RootState) => state.authors);
 
 	const initialState: FormStateType = {

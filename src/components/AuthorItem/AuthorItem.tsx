@@ -1,4 +1,4 @@
-import React, { SyntheticEvent } from 'react';
+import React from 'react';
 import styles from './AuthorItem.module.css';
 import { Button } from '../Button/Button';
 
