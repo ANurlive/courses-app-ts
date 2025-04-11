@@ -1,5 +1,5 @@
-import React, { useReducer } from 'react';
-import styles from './CreateCourse.module.css';
+import React, { SyntheticEvent, useReducer } from 'react';
+import styles from './CourseForm.module.css';
 import Input from '../Input/Input';
 import getCourseDuration from 'src/helpers/getCourseDuration';
 import { Button } from '../Button/Button';
@@ -7,12 +7,11 @@ import TextArea from './components/TextArea/TextArea';
 import { mockedCoursesList, mockedAuthorsList } from 'src/constants';
 import { v4 as uuidv4 } from 'uuid';
 import AuthorItem from '../AuthorItem/AuthorItem';
-import { Header } from '../Header/Header';
 import { useNavigate } from 'react-router-dom';
+import { useSelector } from 'react-redux';
+import { RootState } from 'src/store/rootReducer';
 
-// chatgpt предлагает использовать индексную сигнатуру
 type Errors = {
-	// [key: string]: 'empty' | 'lessTwoSymbols' | 'equalZero' | undefined;
 	title?: 'empty' | 'lessTwoSymbols';
 	description?: 'empty' | 'lessTwoSymbols';
 	duration?: 'empty' | 'equalToZero';
@@ -28,16 +27,7 @@ type FormStateType = {
 	courseAuthors: { id: string; name: string }[] | [];
 	errors: Errors;
 };
-const initialState: FormStateType = {
-	title: '',
-	description: '',
-	duration: null,
-	durationInMins: 0,
-	authorName: '',
-	tempAuthorList: [...mockedAuthorsList],
-	courseAuthors: [],
-	errors: {},
-};
+
 type ActionType =
 	| {
 			type: 'setErrors';
@@ -70,9 +60,6 @@ const reducer = (formState: FormStateType, action: ActionType) => {
 				)
 			);
 			return { ...formState, errors: newErrors };
-
-			// const { [action.payload], ...restErrors } = formState.errors;
-			// return { ...formState, errors: restErrors as Errors };
 		}
 
 		case 'setField':
@@ -122,6 +109,19 @@ const reducer = (formState: FormStateType, action: ActionType) => {
 };
 
 const CreateCourse = () => {
+	const courses = useSelector((state: RootState) => state.courses);
+	const authorsList = useSelector((state: RootState) => state.authors);
+
+	const initialState: FormStateType = {
+		title: '',
+		description: '',
+		duration: null,
+		durationInMins: 0,
+		authorName: '',
+		tempAuthorList: [...authorsList],
+		courseAuthors: [],
+		errors: {},
+	};
 	const [formState, dispatch] = useReducer(reducer, initialState);
 
 	const validateFormData = (): boolean => {
@@ -184,7 +184,6 @@ const CreateCourse = () => {
 			dispatch({ type: 'convertMinsToHours', payload: Number(value) });
 		}
 		if (value) {
-			// const { [name]: _, ...restErrors } = formState.errors;
 			dispatch({ type: 'removeError', payload: name as keyof Errors });
 		}
 		dispatch({ type: 'setField', payload: { [name]: value } });
@@ -233,13 +232,8 @@ const CreateCourse = () => {
 
 	const onClickHandler = (
 		authorId: string,
-		event:
-			| React.MouseEvent<HTMLButtonElement>
-			| React.TouchEvent<HTMLButtonElement>
+		event: React.MouseEvent<HTMLElement> | React.TouchEvent<HTMLElement>
 	) => {
-		//как тут быть? мне тут сразу учесть и для планшета и смартфона и не только событие клик брать??
-		// console.dir(event.target);
-		// console.dir(event.currentTarget);
 		// лучше мне тут выбрать current target так как иногда target указывает на изображение и проверка имени уже не действует тут
 		const clickedButton = event.currentTarget as HTMLButtonElement;
 		//мне нужно проверить имя кнопки в зависимости от содержимого контекста (картинки)
@@ -253,116 +247,109 @@ const CreateCourse = () => {
 		}
 	};
 	return (
-		<div className='container-wide'>
-			<Header className={styles.header} />
-			<div className='container'>
-				<form className={styles['createCourse-form']} onSubmit={handleSubmit}>
-					<h1 className={styles.createCourse__title}>
-						Course edit/create page
-					</h1>
-					<div className={styles.createCourse__blank}>
-						<h2 className={styles['createCourse__blank-title']}>Main Info</h2>
+		<div className='container'>
+			<form className={styles['createCourse-form']} onSubmit={handleSubmit}>
+				<h1 className={styles.createCourse__title}>Course edit/create page</h1>
+				<div className={styles.createCourse__blank}>
+					<h2 className={styles['createCourse__blank-title']}>Main Info</h2>
+					<Input
+						inputType='text'
+						labelId='title'
+						labelText='Title'
+						elementName='title'
+						className={styles['createCourse__blank-inputTitle']}
+						placeholderText='Input text'
+						onChangeHandler={handleChange}
+						errorMessage={formState.errors.title}
+					/>
+
+					<TextArea
+						elementName='description'
+						labelId='courseDescription'
+						labelText='Description'
+						className={styles['createCourse__blank-desc']}
+						placeholderText='Input text'
+						onChangeHandler={handleChange}
+						errorMessage={formState.errors.description}
+					></TextArea>
+
+					<h2>Duration</h2>
+					<div className={styles['createCourse__blank-duration-container']}>
 						<Input
-							inputType='text'
-							labelId='title'
-							labelText='Title'
-							elementName='title'
-							className={styles['createCourse__blank-inputTitle']}
-							placeholderText='Input text'
+							inputType='number'
+							labelId='duration'
+							labelText='Duration'
 							onChangeHandler={handleChange}
-							errorMessage={formState.errors.title}
+							elementName='duration'
+							errorMessage={formState.errors.duration}
 						/>
-
-						<TextArea
-							elementName='description'
-							labelId='courseDescription'
-							labelText='Description'
-							className={styles['createCourse__blank-desc']}
-							placeholderText='Input text'
-							onChangeHandler={handleChange}
-							errorMessage={formState.errors.description}
-						></TextArea>
-
-						<h2>Duration</h2>
-						<div className={styles['createCourse__blank-duration-container']}>
-							<Input
-								inputType='number'
-								labelId='duration'
-								labelText='Duration'
-								onChangeHandler={handleChange}
-								elementName='duration'
-								errorMessage={formState.errors.duration}
-							/>
-							<span>
-								<b>{getCourseDuration(formState.durationInMins)}</b>
-							</span>
-						</div>
-						<div className={styles.authorsSection}>
-							<div className={styles['createCourse__blank-authors-container']}>
-								<div
-									className={styles['createCourse__blank-inputAuthorContainer']}
-								>
-									<h2>Authors</h2>
-									<div className={styles['createCourse__blank-inputAuthor']}>
-										<Input
-											inputType='text'
-											labelId='authorName'
-											labelText='Author Name'
-											errorMessage={formState.errors.authorName}
-											onChangeHandler={handleChange}
-											elementName='authorName'
-										/>
-										<Button
-											buttonType='submit'
-											className={styles.createCourse__buttonCreateAuthor}
-										>
-											Create author
-										</Button>
-									</div>
-								</div>
-								<h3>Authors List</h3>
-								<div
-									className={styles['createCourse__blank-allAuthorsNameList']}
-								>
-									<ul>
-										{(
-											formState.tempAuthorList as { id: string; name: string }[]
-										).map((author) => {
-											return (
-												<AuthorItem
-													key={author.id}
-													authorName={author.name}
-													buttonContent='plus'
-													onClickhandler={(event) =>
-														onClickHandler(author.id, event)
-													}
-												/>
-											);
-										})}
-									</ul>
+						<span>
+							<b>{getCourseDuration(formState.durationInMins)}</b>
+						</span>
+					</div>
+					<div className={styles.authorsSection}>
+						<div className={styles['createCourse__blank-authors-container']}>
+							<div
+								className={styles['createCourse__blank-inputAuthorContainer']}
+							>
+								<h2>Authors</h2>
+								<div className={styles['createCourse__blank-inputAuthor']}>
+									<Input
+										inputType='text'
+										labelId='authorName'
+										labelText='Author Name'
+										errorMessage={formState.errors.authorName}
+										onChangeHandler={handleChange}
+										elementName='authorName'
+									/>
+									<Button
+										buttonType='submit'
+										className={styles.createCourse__buttonCreateAuthor}
+									>
+										Create author
+									</Button>
 								</div>
 							</div>
-							<div className={styles['createCourse__blank-courseAuthors']}>
-								<h2>Course Authors</h2>
-								<p className={styles['createCourse__blank-courseAuthorsList']}>
-									{displayCourseAuthorsList(formState.courseAuthors)}
-								</p>
+							<h3>Authors List</h3>
+							<div className={styles['createCourse__blank-allAuthorsNameList']}>
+								<ul>
+									{(
+										formState.tempAuthorList as { id: string; name: string }[]
+									).map((author) => {
+										return (
+											<AuthorItem
+												key={author.id}
+												authorName={author.name}
+												buttonContent='plus'
+												onClickhandler={(event) =>
+													onClickHandler(author.id, event)
+												}
+											/>
+										);
+									})}
+								</ul>
 							</div>
 						</div>
+						<div className={styles['createCourse__blank-courseAuthors']}>
+							<h2>Course Authors</h2>
+							<p className={styles['createCourse__blank-courseAuthorsList']}>
+								{displayCourseAuthorsList(formState.courseAuthors)}
+							</p>
+						</div>
 					</div>
-					<div className={styles['createCourse__buttons']}>
-						<Button className={styles['createCourse__buttonCancel']}>
-							Cancel
-						</Button>
-						<Button
-							className={styles['createCourse__buttonCreateCourse']}
-							buttonType='submit'
-						>
-							Create course
-						</Button>
-					</div>
-				</form>
-			</div>
+				</div>
+				<div className={styles['createCourse__buttons']}>
+					<Button className={styles['createCourse__buttonCancel']}>
+						Cancel
+					</Button>
+					<Button
+						className={styles['createCourse__buttonCreateCourse']}
+						buttonType='submit'
+					>
+						Create course
+					</Button>
+				</div>
+			</form>
 		</div>
 	);
 };

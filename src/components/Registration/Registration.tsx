@@ -2,20 +2,20 @@ import React, { useState } from 'react';
 import styles from './Registration.module.css';
 import { Button } from '../Button/Button';
 import Input from '../Input/Input';
-import { FormDataType } from 'src/types/FormData';
-import { Header } from '../Header/Header';
+import { RegisterFormData } from 'src/types/FormData';
 import { Link, useNavigate } from 'react-router-dom';
+import { register } from 'src/services';
 
 const Registration = () => {
-	const [formData, setFormData] = useState<FormDataType>({
+	const [formData, setFormData] = useState<RegisterFormData>({
 		name: '',
 		email: '',
 		password: '',
-	});
-	const [errors, setErrors] = useState<Partial<FormDataType>>({});
+	} as RegisterFormData);
+	const [errors, setErrors] = useState<Partial<RegisterFormData>>({});
 	const navigate = useNavigate();
 	const validateFormData = (): boolean => {
-		let newErrors: Partial<FormDataType> = {};
+		let newErrors: Partial<RegisterFormData> = {};
 		if (formData.name.trim() === '') newErrors.name = 'empty';
 		if (formData.email.trim() === '') newErrors.email = 'empty';
 		if (formData.password.trim() === '') newErrors.password = 'empty';
@@ -25,7 +25,6 @@ const Registration = () => {
 	};
 
 	const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-		// console.dir(event.target);
 		const { name, value } = event.target;
 		if (value) setErrors((prevErrors) => ({ ...prevErrors, [name]: '' }));
 		setFormData((prevData) => ({ ...prevData, [name]: value }));
@@ -34,27 +33,13 @@ const Registration = () => {
 	const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
 		event.preventDefault();
 		if (validateFormData()) {
-			//отправка формы на сервер
-			const data: FormDataType = {
+			const data = {
 				name: formData.name,
 				email: formData.email,
 				password: formData.password,
 			};
 			try {
-				const response = await fetch('http://localhost:4000/register', {
-					method: 'POST',
-					headers: {
-						'Content-type': 'application/json',
-					},
-					body: JSON.stringify(data),
-				});
-				const result = await response.json();
-
-				if (!response.ok) {
-					throw new Error(`Response status ${result.errors}`);
-				}
-
-				console.log('form submitted', result);
+				register(data);
 				navigate('/login');
 				setFormData({
 					name: '',
@@ -68,49 +53,46 @@ const Registration = () => {
 		}
 	};
 	return (
-		<div className='container-wide'>
-			<Header className={styles.header} hideNameAndButton={true} />
-			<div className={`${styles.registration} container`}>
-				<h1 className={styles.registration__title}>Registration</h1>
-				<form className={styles.registration__form} onSubmit={handleSubmit}>
-					<Input
-						elementName='name'
-						inputType='text'
-						labelId='name'
-						labelText='Name'
-						placeholderText='Input text'
-						className={styles.registration__input}
-						onChangeHandler={handleChange}
-						errorMessage={errors.name}
-					/>
-					<Input
-						elementName='email'
-						inputType='email'
-						labelId='email'
-						labelText='Email'
-						placeholderText='Input email'
-						className={styles.registration__input}
-						onChangeHandler={handleChange}
-						errorMessage={errors.email}
-					/>
-					<Input
-						elementName='password'
-						inputType='password'
-						labelId='password'
-						labelText='Password'
-						placeholderText='Input password'
-						className={styles.registration__input}
-						onChangeHandler={handleChange}
-						errorMessage={errors.password}
-					/>
-					<Button buttonType='submit' className={styles.registration__button}>
-						Login
-					</Button>
-					<p>
-						If you have an account you may <Link to='/login'> Login</Link>
-					</p>
-				</form>
-			</div>
+		<div className={`${styles.registration} container`}>
+			<h1 className={styles.registration__title}>Registration</h1>
+			<form className={styles.registration__form} onSubmit={handleSubmit}>
+				<Input
+					elementName='name'
+					inputType='text'
+					labelId='name'
+					labelText='Name'
+					placeholderText='Input text'
+					className={styles.registration__input}
+					onChangeHandler={handleChange}
+					errorMessage={errors.name}
+				/>
+				<Input
+					elementName='email'
+					inputType='email'
+					labelId='email'
+					labelText='Email'
+					placeholderText='Input email'
+					className={styles.registration__input}
+					onChangeHandler={handleChange}
+					errorMessage={errors.email}
+				/>
+				<Input
+					elementName='password'
+					inputType='password'
+					labelId='password'
+					labelText='Password'
+					placeholderText='Input password'
+					className={styles.registration__input}
+					onChangeHandler={handleChange}
+					errorMessage={errors.password}
+				/>
+				<Button buttonType='submit' className={styles.registration__button}>
+					Registration
+				</Button>
+				<p>
+					If you have an account you may <Link to='/login'> Login</Link>
+				</p>
+			</form>
 		</div>
 	);
 };

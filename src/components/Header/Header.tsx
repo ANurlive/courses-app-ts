@@ -1,34 +1,41 @@
 import styles from './Header.module.css';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Logo } from './components/Logo/Logo';
 import { Button } from '../Button/Button';
-import { useAuth } from 'src/AuthContext';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import ModalWindow from '../ModalWindow/ModalWindow';
+import { useDispatch, useSelector } from 'react-redux';
+import { RootState, StoreDispatch } from 'src/store/rootReducer';
+import { logoutThunk } from 'src/store/user/thunk';
 
-type HeaderPropsType = {
-	className?: string;
-	hideNameAndButton?: boolean;
-};
+export const Header: React.FC = () => {
+	const [hidingNameAndButton, setHiding] = useState(false);
+	const location = useLocation();
 
-export const Header: React.FC<HeaderPropsType> = ({
-	className,
-	hideNameAndButton = false,
-}) => {
-	const { isAuthenticated, logout } = useAuth();
+	useEffect(() => {
+		if (location.pathname === '/login' || location.pathname === '/logout') {
+			setHiding(true);
+		} else {
+			setHiding(false);
+		}
+	}, [location.pathname]);
+
+	const { isAuth, name } = useSelector((state: RootState) => state.user);
 	const navigate = useNavigate();
+	const dispatch = useDispatch<StoreDispatch>();
 	const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
-	const yesButtonHandler = () => {
-		logout();
+
+	const yesButtonHandler = async () => {
+		await dispatch(logoutThunk());
+		setIsModalOpen(false);
 		navigate('/login');
-		localStorage.removeItem('userToken');
 	};
 	const handleButtonClick = (
 		event:
 			| React.MouseEvent<HTMLButtonElement>
 			| React.TouchEvent<HTMLButtonElement>
 	) => {
-		console.dir(event.currentTarget.innerText);
+		// console.dir(event.currentTarget.innerText);
 		if (event.currentTarget.textContent?.toLowerCase() === 'logout') {
 			setIsModalOpen(true);
 		} else if (event.currentTarget.textContent?.toLowerCase() === 'login') {
@@ -36,21 +43,17 @@ export const Header: React.FC<HeaderPropsType> = ({
 		}
 	};
 	return (
-		<header className={`${styles.header} ${className || ''}`}>
+		<header className={styles.header}>
 			<Logo className={styles.header__logo}></Logo>
 			<div className={styles['header-name-button']}>
-				{!hideNameAndButton && (
+				{!hidingNameAndButton && (
 					<>
-						{isAuthenticated && (
-							<span className={styles.userName}>
-								{localStorage.getItem('userName')}
-							</span>
-						)}
+						{isAuth && <span className={styles.userName}>{name}</span>}
 						<Button
 							onClickhandler={handleButtonClick}
 							className={styles.header__button}
 						>
-							{isAuthenticated ? 'Logout' : 'Login'}
+							{isAuth ? 'Logout' : 'Login'}
 						</Button>
 					</>
 				)}

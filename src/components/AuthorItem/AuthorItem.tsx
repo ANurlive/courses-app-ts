@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { SyntheticEvent } from 'react';
 import styles from './AuthorItem.module.css';
 import { Button } from '../Button/Button';
 
@@ -6,17 +6,14 @@ type AuthorItemPropsType = {
 	authorName: string;
 	buttonContent: 'plus' | 'remove';
 	onClickhandler?: (
-		// eslint-disable-next-line no-unused-vars
-		event:
-			| React.MouseEvent<HTMLButtonElement>
-			| React.TouchEvent<HTMLButtonElement>
+		event: React.MouseEvent<HTMLElement> | React.TouchEvent<HTMLElement>
 	) => void;
 };
-const AuthorItem: React.FC<AuthorItemPropsType> = ({
+const AuthorItem = ({
 	authorName,
 	buttonContent,
 	onClickhandler,
-}) => {
+}: AuthorItemPropsType) => {
 	return (
 		<div className={styles.authorItem__container}>
 			<span className={styles.authorItem__name}>{authorName}</span>

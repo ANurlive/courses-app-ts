@@ -2,7 +2,6 @@ import React, { createContext, useContext, useState } from 'react';
 
 type AuthContextType = {
 	isAuthenticated: boolean;
-	//eslint-disable-next-line no-unused-vars
 	login: (name: string) => void;
 	logout: () => void;
 };

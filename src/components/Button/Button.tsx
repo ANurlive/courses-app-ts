@@ -11,10 +11,7 @@ type ButtonPropsType = {
 	content?: string;
 	buttonType?: 'button' | 'submit' | 'reset';
 	onClickhandler?: (
-		// eslint-disable-next-line no-unused-vars
-		event:
-			| React.MouseEvent<HTMLButtonElement>
-			| React.TouchEvent<HTMLButtonElement>
+		event: React.MouseEvent<HTMLElement> | React.TouchEvent<HTMLElement>
 	) => void;
 };
 

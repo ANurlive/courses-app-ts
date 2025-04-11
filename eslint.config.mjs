@@ -1,9 +1,12 @@
 import globals from 'globals';
 import eslintJs from '@eslint/js';
-import { configs as tseslint } from 'typescript-eslint'; // в новых версиях конфиги напрямую не передаются
+// import { configs as tseslint } from 'typescript-eslint';
 import pluginReact from 'eslint-plugin-react';
 import pluginPrettier from 'eslint-plugin-prettier';
 import parser from '@typescript-eslint/parser';
+import tseslint from '@typescript-eslint/eslint-plugin';
+
+// console.log(tseslint);
 
 /** @type {import('eslint').Linter.FlatConfig[]} */
 export default [
@@ -12,7 +15,11 @@ export default [
 		languageOptions: {
 			globals: { ...globals.browser, ...globals.es2021 },
 			parser,
+			parserOptions: {
+				project: './tsconfig.json',
+			},
 		},
+
 		plugins: {
 			'@typescript-eslint': tseslint,
 			prettier: pluginPrettier,
@@ -20,12 +27,12 @@ export default [
 		},
 		settings: {
 			react: {
-				version: 'detect', // Теперь eslint-plugin-react будет автоматически находить версию
+				version: 'detect',
 			},
 		},
 		rules: {
 			...eslintJs.configs.recommended.rules,
-			...tseslint.recommended.rules,
+			...tseslint.configs.recommended.rules,
 			...pluginReact.configs.flat.recommended.rules,
 			...pluginPrettier.configs.recommended.rules,
 			'prettier/prettier': [
@@ -50,6 +57,7 @@ export default [
 					importOrderSortSpecifiers: true,
 				},
 			],
+
 			'@typescript-eslint/no-namespace': 'off',
 			'no-duplicate-imports': 'error',
 		},

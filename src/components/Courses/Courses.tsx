@@ -1,20 +1,31 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import SearchBar from './components/SearchBar/SearchBar';
 import { Button } from '../Button/Button';
 import styles from './Courses.module.css';
-import { mockedCoursesList } from 'src/constants';
 import { CourseCard } from './components/CourseCard/CourseCard';
-import { useAuth } from 'src/AuthContext';
 import { debounce } from 'lodash';
-import { Header } from '../Header/Header';
 import { useNavigate } from 'react-router-dom';
+import { useDispatch, useSelector } from 'react-redux';
+import { RootState, StoreDispatch } from 'src/store/rootReducer';
+import { fetchAuthorsThunk } from 'src/store/authors/thunk';
+import { fetchCoursesThunk } from 'src/store/courses/thunk';
+import { fetchUserDataThunk } from 'src/store/user/thunk';
+// import EmptyCourseList from '../EmptyCourseList/EmptyCourseList';
 
-const CourseList: React.FC<{ inputValue: string }> = ({ inputValue }) => {
-	const changeableCourseList = [...mockedCoursesList];
-	let filteredList = changeableCourseList;
+const CourseList: React.FC<{ inputValue?: string }> = ({ inputValue }) => {
+	const courses = useSelector((state: RootState) => state.courses);
 
-	if (inputValue !== '') {
-		filteredList = changeableCourseList.filter(({ title, id }) => {
+	const dispatch = useDispatch<StoreDispatch>();
+
+	let filteredList = [...courses];
+
+	useEffect(() => {
+		dispatch(fetchAuthorsThunk());
+		dispatch(fetchCoursesThunk());
+	}, [dispatch]);
+
+	if (inputValue !== '' && courses.length !== 0) {
+		filteredList = courses.filter(({ title, id }) => {
 			return (
 				title.toLowerCase().includes(inputValue.toLowerCase()) ||
 				id.toLowerCase().includes(inputValue.toLowerCase())
@@ -34,9 +45,22 @@ const CourseList: React.FC<{ inputValue: string }> = ({ inputValue }) => {
 };
 
 const Courses = () => {
-	const { isAuthenticated } = useAuth();
+	// const courses = useSelector((state: RootState) => state.courses);
+	const { isAuth } = useSelector((state: RootState) => state.user);
 	const [inputValue, setInputValue] = useState<string>('');
 	const navigate = useNavigate();
+	const dispatch = useDispatch<StoreDispatch>();
+
+	useEffect(() => {
+		if (localStorage.getItem('token')) {
+			dispatch(fetchUserDataThunk());
+		}
+	}, []);
+
+	// useEffect(() => {
+	// 	if (courses.length === 0) return <EmptyCourseList />;
+	// }, [courses]);
+
 	const handleSearch = debounce((query: string) => {
 		setInputValue(query);
 	}, 1000);
@@ -48,25 +72,23 @@ const Courses = () => {
 	const handleClickAddCourse = () => {
 		navigate('./add');
 	};
-	return (
-		<div className='container-wide'>
-			<Header className={styles.header} />
-			<div className={`${styles.courses} container`}>
-				<div className={styles.searchBarContainer}>
-					<SearchBar changeHandler={changeHandler} />
-					{isAuthenticated ? (
-						<Button
-							buttonType='button'
-							className={styles.addNewCourseButton}
-							onClickhandler={handleClickAddCourse}
-						>
-							Add new course
-						</Button>
-					) : null}
-				</div>
 
-				<CourseList inputValue={inputValue} />
+	return (
+		<div className={`${styles.courses} container`}>
+			<div className={styles.searchBarContainer}>
+				<SearchBar changeHandler={changeHandler} />
+				{isAuth && (
+					<Button
+						buttonType='button'
+						className={styles.addNewCourseButton}
+						onClickhandler={handleClickAddCourse}
+					>
+						Add new course
+					</Button>
+				)}
 			</div>
+
+			<CourseList inputValue={inputValue} />
 		</div>
 	);
 };

@@ -13,6 +13,7 @@ type InputPropsType = {
 	className?: string;
 	elementName?: string;
 	errorMessage?: string;
+	value?: string;
 };
 
 const Input: React.FC<InputPropsType> = ({
@@ -24,6 +25,7 @@ const Input: React.FC<InputPropsType> = ({
 	className,
 	elementName,
 	errorMessage,
+	value,
 }) => {
 	const displayErrorText = (errorMessage: string) => {
 		switch (errorMessage) {
@@ -49,6 +51,7 @@ const Input: React.FC<InputPropsType> = ({
 				placeholder={placeholderText}
 				onChange={onChangeHandler}
 				name={elementName}
+				value={value}
 			/>
 			<span
 				className={`${styles['errorMessage-off']} ${errorMessage ? styles['errorMessage-on'] : ''}`}
