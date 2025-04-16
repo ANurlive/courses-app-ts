@@ -12,6 +12,8 @@ type TextAreaPropsType = {
 		event: React.ChangeEvent<HTMLTextAreaElement>
 	) => void;
 	errorMessage?: string;
+	value?: string;
+	defaultValue?: string;
 };
 
 const TextArea: React.FC<TextAreaPropsType> = ({
@@ -22,6 +24,8 @@ const TextArea: React.FC<TextAreaPropsType> = ({
 	placeholderText,
 	onChangeHandler,
 	errorMessage,
+	value,
+	defaultValue,
 }) => {
 	return (
 		<div className={`${styles.textAreaContainer} ${className || ''}`}>
@@ -34,6 +38,10 @@ const TextArea: React.FC<TextAreaPropsType> = ({
 				onChange={onChangeHandler}
 				className={`${styles['textArea__input']} ${errorMessage ? styles['textArea--error'] : ''}`}
 				placeholder={placeholderText}
+				// если value передаётся — инпут контролируемый
+				{...(value !== undefined ? { value } : {})}
+				// если value не передаётся — можно указать defaultValue
+				{...(value === undefined && defaultValue ? { defaultValue } : {})}
 			></textarea>
 			{errorMessage && (
 				<span className={styles.errorMessage}>{labelText} is required</span>

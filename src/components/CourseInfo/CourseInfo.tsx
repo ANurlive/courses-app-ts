@@ -1,28 +1,50 @@
-import React from 'react';
-import { mockedCoursesList, mockedAuthorsList } from 'src/constants';
+import React, { useEffect, useState } from 'react';
 import styles from './CourseInfo.module.css';
-import { CourseDataType, AuthorType } from '../../types/CourseData';
+import { AuthorType } from '../../types/CourseData';
 import formatCreationDate from 'src/helpers/formatCreationDate';
 import convertMinsToHours from 'src/helpers/getCourseDuration';
 import { Button } from '../Button/Button';
 import { useNavigate, useParams } from 'react-router-dom';
+import { getCourse } from 'src/services';
 
 const CourseInfo: React.FC = () => {
 	const { courseId: id } = useParams<{ courseId: string }>();
 	const navigate = useNavigate();
-	// useMemo
-	let targetCourse: CourseDataType = mockedCoursesList.find(
-		(course: CourseDataType) => course.id === id
-	);
-	//useMemo
-	let authors: string = targetCourse.authors
-		.map(
-			(authorID) =>
-				mockedAuthorsList.find((author: AuthorType) => {
-					return author.id === authorID;
-				}).name
-		)
-		.join(', ');
+	const initialState = {
+		course: {
+			id: '',
+			title: '',
+			description: '',
+			creationDate: '',
+			duration: 0,
+			authors: [],
+		},
+		authors: [],
+	};
+	const [courseData, setCourseData] = useState(initialState);
+	const updateState = async () => {
+		const { targetCourse, authors } = await getCourse(id);
+		setCourseData({ course: targetCourse, authors: authors });
+	};
+	useEffect(() => {
+		updateState();
+	}, []);
+
+	let targetCourse = courseData.course;
+	let allAuthors = courseData.authors;
+	let authors = '';
+
+	if (allAuthors !== undefined) {
+		authors = targetCourse.authors
+			.map((authorID) => {
+				const found = allAuthors?.find(
+					(author: AuthorType) => author.id === authorID
+				);
+				return found ? found.name : '';
+			})
+			.join(', ');
+	}
+
 	const handleBackButton = () => {
 		navigate(-1);
 	};

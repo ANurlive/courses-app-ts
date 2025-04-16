@@ -26,7 +26,7 @@ export const Header: React.FC = () => {
 	const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
 
 	const yesButtonHandler = async () => {
-		await dispatch(logoutThunk());
+		await dispatch(logoutThunk()).unwrap();
 		setIsModalOpen(false);
 		navigate('/login');
 	};

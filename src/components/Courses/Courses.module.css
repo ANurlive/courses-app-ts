@@ -1,6 +1,7 @@
 .courses {
     display: flex;
     flex-direction: column;
+    padding-inline: 20px;
 }
 .header {
     margin-bottom: 74px;

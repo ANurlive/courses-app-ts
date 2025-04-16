@@ -4,8 +4,7 @@
 .courseInfo {
     display: flex;
     flex-direction: column;
-    /* width: 90%; */
-
+    width: 80%;
 }
 .courseInfo h1 {
     align-self: flex-start;
@@ -13,8 +12,8 @@
 .courseInfo__card {
     align-self: center;
     flex-grow: 1;
-    /* width: auto; */
-    margin: 24px 0 46px 0;
+    width: 100%;
+    margin: 24px auto;
     display: flex;
     padding: 53px 64px;
     justify-content: space-between;

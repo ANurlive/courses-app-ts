@@ -1,15 +1,17 @@
-import React, { useReducer } from 'react';
+import React, { useEffect, useReducer } from 'react';
 import styles from './CourseForm.module.css';
 import Input from '../Input/Input';
 import getCourseDuration from 'src/helpers/getCourseDuration';
 import { Button } from '../Button/Button';
 import TextArea from './components/TextArea/TextArea';
-import { mockedCoursesList, mockedAuthorsList } from 'src/constants';
-import { v4 as uuidv4 } from 'uuid';
+// import { v4 as uuidv4 } from 'uuid';
 import AuthorItem from '../AuthorItem/AuthorItem';
-import { useNavigate } from 'react-router-dom';
-import { useSelector } from 'react-redux';
-import { RootState } from 'src/store/rootReducer';
+import { useNavigate, useParams } from 'react-router-dom';
+import { useDispatch, useSelector } from 'react-redux';
+import { RootState, StoreDispatch } from 'src/store/rootReducer';
+import { addAuthorThunk } from 'src/store/authors/thunk';
+import { addCourseThunk, editCourseThunk } from 'src/store/courses/thunk';
+import { getCourse } from 'src/services';
 
 type Errors = {
 	title?: 'empty' | 'lessTwoSymbols';
@@ -36,7 +38,7 @@ type ActionType =
 	| { type: 'removeError'; payload: string }
 	| { type: 'setField'; payload: Partial<FormStateType> }
 	| { type: 'convertMinsToHours'; payload: number }
-	| { type: 'addAuthorToTempList'; payload: string }
+	| { type: 'updateTempList'; payload: { id: string; name: string }[] }
 	| {
 			type: 'addAuthorToCourseList';
 			payload: string;
@@ -66,15 +68,10 @@ const reducer = (formState: FormStateType, action: ActionType) => {
 			return { ...formState, ...action.payload };
 		case 'convertMinsToHours':
 			return { ...formState, durationInMins: action.payload };
-		case 'addAuthorToTempList':
+		case 'updateTempList':
 			return {
 				...formState,
-				tempAuthorList: [
-					...formState.tempAuthorList,
-					mockedAuthorsList.find(
-						(authorObject) => authorObject.id === action.payload
-					),
-				],
+				tempAuthorList: [...action.payload],
 			};
 		case 'addAuthorToCourseList':
 			//тут в payload будет id автора
@@ -95,34 +92,52 @@ const reducer = (formState: FormStateType, action: ActionType) => {
 					formState.courseAuthors as { id: string; name: string }[]
 				).filter((authorObject) => authorObject.id !== action.payload),
 			};
-		case 'removeAuthorFromTempList':
-			//тут в payload будет id автора
-			return {
-				...formState,
-				tempAuthorList: (
-					formState.tempAuthorList as { id: string; name: string }[]
-				).filter((authorObject) => authorObject.id !== action.payload),
-			};
+		// case 'removeAuthorFromTempList':
+		// 	//тут в payload будет id автора
+		// 	return {
+		// 		...formState,
+		// 		tempAuthorList: (
+		// 			formState.tempAuthorList as { id: string; name: string }[]
+		// 		).filter((authorObject) => authorObject.id !== action.payload),
+		// 	};
 		default:
 			return formState;
 	}
 };
 
 const CreateCourse = () => {
+	const { courseId } = useParams<{ courseId: string }>();
+	console.log(courseId);
 	// const courses = useSelector((state: RootState) => state.courses);
 	const authorsList = useSelector((state: RootState) => state.authors);
-
-	const initialState: FormStateType = {
+	const dispatchRedux = useDispatch<StoreDispatch>();
+	let initialState: FormStateType = {
 		title: '',
 		description: '',
 		duration: null,
 		durationInMins: 0,
 		authorName: '',
-		tempAuthorList: [...authorsList],
+		tempAuthorList: [],
 		courseAuthors: [],
 		errors: {},
 	};
 	const [formState, dispatch] = useReducer(reducer, initialState);
+	const updateInitialState = async (id: string) => {
+		const { targetCourse, authors } = await getCourse(id);
+		const newInitialState: Partial<FormStateType> = {
+			title: targetCourse.title,
+			description: targetCourse.description,
+			duration: targetCourse.duration,
+			durationInMins: targetCourse.duration,
+			courseAuthors: [],
+		};
+		dispatch({ type: 'setField', payload: newInitialState });
+	};
+	useEffect(() => {
+		if (courseId) {
+			updateInitialState(courseId);
+		}
+	}, [courseId]);
 
 	const validateFormData = (): boolean => {
 		const NewErrors: Errors = {};
@@ -179,7 +194,6 @@ const CreateCourse = () => {
 		event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
 	) => {
 		const { name, value } = event.target;
-		console.log(`${name} is changing to ${value}`);
 		if (name === 'duration') {
 			dispatch({ type: 'convertMinsToHours', payload: Number(value) });
 		}
@@ -190,19 +204,23 @@ const CreateCourse = () => {
 	};
 	//тут мне надо проверить какая именно кнопка нажималосьи дальше действия разные
 	const navigate = useNavigate();
-
+	const updateTemplist = async () => {
+		await dispatchRedux(addAuthorThunk(formState.authorName)).unwrap();
+		dispatch({ type: 'updateTempList', payload: authorsList });
+	};
 	const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
 		event.preventDefault();
 		const clickedButton = (event.nativeEvent as SubmitEvent)
 			.submitter as HTMLButtonElement;
 		console.dir(clickedButton);
-		if (clickedButton.innerText === 'CREATE COURSE') {
+		if (
+			clickedButton.innerText === 'CREATE COURSE' ||
+			clickedButton.innerText === 'EDIT COURSE'
+		) {
 			if (validateFormData()) {
-				mockedCoursesList.push({
-					id: uuidv4(),
+				const newCourse = {
 					title: formState.title,
 					description: formState.description,
-					creationDate: new Date().toLocaleDateString().split('.').join('/'),
 					duration: Number(formState.duration),
 					authors:
 						formState.courseAuthors.length !== 0
@@ -210,22 +228,20 @@ const CreateCourse = () => {
 									(author) => author.id
 								)
 							: [],
-				});
-				// для проверки добавился ли в список
-				console.log(mockedCoursesList);
+				};
+				if (clickedButton.innerText === 'EDIT COURSE') {
+					dispatchRedux(editCourseThunk({ ...newCourse, id: courseId }));
+				} else {
+					dispatchRedux(addCourseThunk(newCourse));
+				}
+
 				navigate('/courses');
 			}
 		}
+
 		if (clickedButton.innerText === 'CREATE AUTHOR') {
 			if (validateAuthorName()) {
-				const authorId: string = uuidv4();
-				mockedAuthorsList.push({
-					id: authorId,
-					name: formState.authorName,
-				});
-				//для проверки добавился ли в список
-				console.log(mockedAuthorsList);
-				dispatch({ type: 'addAuthorToTempList', payload: authorId });
+				updateTemplist();
 			}
 		}
 	};
@@ -239,13 +255,14 @@ const CreateCourse = () => {
 		//мне нужно проверить имя кнопки в зависимости от содержимого контекста (картинки)
 		if (clickedButton.name === 'plus-button') {
 			dispatch({ type: 'addAuthorToCourseList', payload: authorId });
-			dispatch({ type: 'removeAuthorFromTempList', payload: authorId });
+			// dispatch({ type: 'removeAuthorFromTempList', payload: authorId });
 		}
 		if (clickedButton.name === 'remove-button') {
 			dispatch({ type: 'removeAuthorFromCourseList', payload: authorId });
-			dispatch({ type: 'addAuthorToTempList', payload: authorId });
+			// dispatch({ type: 'addAuthorToTempList', payload: authorId });
 		}
 	};
+
 	return (
 		<div className='container'>
 			<form className={styles['createCourse-form']} onSubmit={handleSubmit}>
@@ -261,6 +278,7 @@ const CreateCourse = () => {
 						placeholderText='Input text'
 						onChangeHandler={handleChange}
 						errorMessage={formState.errors.title}
+						value={formState.title}
 					/>
 
 					<TextArea
@@ -271,6 +289,7 @@ const CreateCourse = () => {
 						placeholderText='Input text'
 						onChangeHandler={handleChange}
 						errorMessage={formState.errors.description}
+						value={formState.description}
 					></TextArea>
 
 					<h2>Duration</h2>
@@ -282,6 +301,7 @@ const CreateCourse = () => {
 							onChangeHandler={handleChange}
 							elementName='duration'
 							errorMessage={formState.errors.duration}
+							value={formState.duration?.toString() ?? ''}
 						/>
 						<span>
 							<b>{getCourseDuration(formState.durationInMins)}</b>
@@ -301,6 +321,7 @@ const CreateCourse = () => {
 										errorMessage={formState.errors.authorName}
 										onChangeHandler={handleChange}
 										elementName='authorName'
+										value={formState.authorName}
 									/>
 									<Button
 										buttonType='submit'
@@ -339,14 +360,17 @@ const CreateCourse = () => {
 					</div>
 				</div>
 				<div className={styles['createCourse__buttons']}>
-					<Button className={styles['createCourse__buttonCancel']}>
+					<Button
+						className={styles['createCourse__buttonCancel']}
+						onClickhandler={() => navigate('/courses')}
+					>
 						Cancel
 					</Button>
 					<Button
 						className={styles['createCourse__buttonCreateCourse']}
 						buttonType='submit'
 					>
-						Create course
+						{courseId ? 'Edit course' : 'Create course'}
 					</Button>
 				</div>
 			</form>

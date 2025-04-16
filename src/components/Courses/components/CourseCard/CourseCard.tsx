@@ -9,8 +9,9 @@ import {
 import convertMinsToHours from 'src/helpers/getCourseDuration';
 import formatCreationDate from 'src/helpers/formatCreationDate';
 import { useNavigate } from 'react-router-dom';
-import { useSelector } from 'react-redux';
-import { RootState } from 'src/store/rootReducer';
+import { useDispatch, useSelector } from 'react-redux';
+import { RootState, StoreDispatch } from 'src/store/rootReducer';
+import { deleteCourseThunk } from 'src/store/courses/thunk';
 
 export const CourseCard: React.FC<CourseCardPropsType> = ({ id }) => {
 	const courses = useSelector((state: RootState) => state.courses);
@@ -40,8 +41,18 @@ export const CourseCard: React.FC<CourseCardPropsType> = ({ id }) => {
 	const handleCardButtonsClick = (
 		event: React.MouseEvent<HTMLElement> | React.TouchEvent<HTMLElement>
 	) => {
-		console.dir(event.currentTarget.dataset.courseId);
-		navigate(`/courses/${event.currentTarget.dataset.courseId}`);
+		console.log(event.currentTarget.dataset.cardid);
+		navigate(`/courses/${event.currentTarget.dataset.cardid}`);
+	};
+	const dispatch = useDispatch<StoreDispatch>();
+
+	const handleDeleteCourse = (
+		event: React.MouseEvent<HTMLElement> | React.TouchEvent<HTMLElement>
+	) => {
+		console.dir(event.currentTarget.dataset.cardid);
+		const cardId = event.currentTarget.dataset.cardid;
+		dispatch(deleteCourseThunk(cardId));
+		navigate('/courses');
 	};
 	return (
 		<div className={styles.courseCard} data-course-id={id}>
@@ -70,6 +81,7 @@ export const CourseCard: React.FC<CourseCardPropsType> = ({ id }) => {
 							buttonType='button'
 							className={styles['courseCard__interaction-textButton']}
 							onClickhandler={handleCardButtonsClick}
+							cardId={id}
 						>
 							Show course
 						</Button>
@@ -78,13 +90,14 @@ export const CourseCard: React.FC<CourseCardPropsType> = ({ id }) => {
 								<Button
 									content='trash'
 									buttonType='button'
-									onClickhandler={() =>
-										navigate('/courses/add', {
-											state: { course: targetCourse },
-										})
-									}
+									cardId={id}
+									onClickhandler={handleDeleteCourse}
 								/>
-								<Button content='edit' buttonType='button' />
+								<Button
+									content='edit'
+									buttonType='button'
+									onClickhandler={() => navigate(`/courses/update/${id}`)}
+								/>
 							</div>
 						)}
 					</div>

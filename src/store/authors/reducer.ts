@@ -1,5 +1,5 @@
 import { AuthorType } from 'src/types/CourseData';
-import { fetchAuthorsThunk } from './thunk';
+import { addAuthorThunk, fetchAuthorsThunk } from './thunk';
 import { createSlice } from '@reduxjs/toolkit';
 
 const initialAuthorsState = [] as AuthorType[];
@@ -27,6 +27,9 @@ const authorsSlice = createSlice({
 	extraReducers: (builder) => {
 		builder.addCase(fetchAuthorsThunk.fulfilled, (state, action) => {
 			return action.payload;
+		});
+		builder.addCase(addAuthorThunk.fulfilled, (state, action) => {
+			return [...state, action.payload];
 		});
 	},
 });

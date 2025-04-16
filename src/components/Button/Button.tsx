@@ -13,6 +13,7 @@ type ButtonPropsType = {
 	onClickhandler?: (
 		event: React.MouseEvent<HTMLElement> | React.TouchEvent<HTMLElement>
 	) => void;
+	cardId?: string;
 };
 
 export const Button: React.FC<ButtonPropsType> = ({
@@ -21,6 +22,7 @@ export const Button: React.FC<ButtonPropsType> = ({
 	content,
 	buttonType = 'button',
 	onClickhandler,
+	cardId,
 }) => {
 	//тут ReactNode это универсальный тип данных, который описывает всё
 	// что может быть вложено внутри реакт компонента
@@ -45,6 +47,7 @@ export const Button: React.FC<ButtonPropsType> = ({
 			type={buttonType}
 			onClick={onClickhandler}
 			name={content ? `${content}-button` : 'text-button'}
+			data-cardid={cardId}
 		>
 			{children}
 		</button>

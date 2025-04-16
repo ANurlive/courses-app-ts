@@ -20,8 +20,9 @@ function App() {
 		const isAuth = localStorage.getItem('isAuth');
 		const token = localStorage.getItem('token');
 		const name = localStorage.getItem('userName');
-		if (isAuth === 'true' && token && name) {
-			dispatch(loginActionCreator({ isAuth, token, name }));
+		const role = localStorage.getItem('role');
+		if (isAuth === 'true' && token && name && role) {
+			dispatch(loginActionCreator({ isAuth, token, name, role }));
 		}
 	}, []);
 
@@ -33,6 +34,14 @@ function App() {
 				<Route path='/registration' element={<Registration />} />
 				<Route
 					path='/courses/add'
+					element={
+						<PrivateRoute>
+							<CourseForm />
+						</PrivateRoute>
+					}
+				/>
+				<Route
+					path='/courses/update/:courseId'
 					element={
 						<PrivateRoute>
 							<CourseForm />

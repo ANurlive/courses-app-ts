@@ -14,6 +14,7 @@ type InputPropsType = {
 	elementName?: string;
 	errorMessage?: string;
 	value?: string;
+	defaultValue?: string;
 };
 
 const Input: React.FC<InputPropsType> = ({
@@ -26,6 +27,7 @@ const Input: React.FC<InputPropsType> = ({
 	elementName,
 	errorMessage,
 	value,
+	defaultValue,
 }) => {
 	const displayErrorText = (errorMessage: string) => {
 		switch (errorMessage) {
@@ -51,7 +53,10 @@ const Input: React.FC<InputPropsType> = ({
 				placeholder={placeholderText}
 				onChange={onChangeHandler}
 				name={elementName}
-				value={value}
+				// если value передаётся — инпут контролируемый
+				{...(value !== undefined ? { value } : {})}
+				// если value не передаётся — можно указать defaultValue
+				{...(value === undefined && defaultValue ? { defaultValue } : {})}
 			/>
 			<span
 				className={`${styles['errorMessage-off']} ${errorMessage ? styles['errorMessage-on'] : ''}`}
