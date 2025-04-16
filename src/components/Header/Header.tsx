@@ -25,11 +25,15 @@ export const Header: React.FC = () => {
 	const dispatch = useDispatch<StoreDispatch>();
 	const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
 
-	const yesButtonHandler = async () => {
-		await dispatch(logoutThunk()).unwrap();
+	//закрытие модального окна только после успешной обработки запроса
+	const closeModal = () => {
 		setIsModalOpen(false);
 		navigate('/login');
 	};
+	const yesButtonHandler = async () => {
+		await dispatch(logoutThunk(closeModal));
+	};
+
 	const handleButtonClick = (
 		event:
 			| React.MouseEvent<HTMLButtonElement>

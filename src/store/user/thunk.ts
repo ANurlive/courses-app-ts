@@ -16,6 +16,9 @@ export const fetchUserDataThunk = createAsyncThunk(
 	}
 );
 
-export const logoutThunk = createAsyncThunk('user/logout', async () => {
-	return logout();
-});
+export const logoutThunk = createAsyncThunk(
+	'user/logout',
+	async (callback: () => void) => {
+		return logout(callback);
+	}
+);

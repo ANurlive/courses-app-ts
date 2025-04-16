@@ -121,7 +121,7 @@ export const fetchUserData = async () => {
 	return result.result;
 };
 
-export const logout = async () => {
+export const logout = async (callback: () => void) => {
 	console.log('logout start');
 	const response = await fetch('http://localhost:4000/logout', {
 		method: 'DELETE',
@@ -137,6 +137,7 @@ export const logout = async () => {
 	localStorage.removeItem('token');
 	localStorage.removeItem('isAuth');
 	localStorage.removeItem('userName');
+	callback();
 	console.log('logot end');
 };
 

@@ -10,7 +10,7 @@ import { RootState, StoreDispatch } from 'src/store/rootReducer';
 import { fetchAuthorsThunk } from 'src/store/authors/thunk';
 import { fetchCoursesThunk } from 'src/store/courses/thunk';
 import { fetchUserDataThunk } from 'src/store/user/thunk';
-import EmptyCourseList from '../EmptyCourseList/EmptyCourseList';
+// import EmptyCourseList from '../EmptyCourseList/EmptyCourseList';
 
 const CourseList: React.FC<{ inputValue?: string }> = ({ inputValue }) => {
 	const courses = useSelector((state: RootState) => state.courses);
@@ -45,7 +45,7 @@ const CourseList: React.FC<{ inputValue?: string }> = ({ inputValue }) => {
 };
 
 const Courses = () => {
-	const courses = useSelector((state: RootState) => state.courses);
+	// const courses = useSelector((state: RootState) => state.courses);
 	const { isAuth } = useSelector((state: RootState) => state.user);
 	const [inputValue, setInputValue] = useState<string>('');
 	const navigate = useNavigate();
