@@ -5,7 +5,6 @@ import {
 	editCourse,
 	fetchCourses,
 } from 'src/services';
-import { CourseDataType } from 'src/types/CourseData';
 
 export const fetchCoursesThunk = createAsyncThunk('courses/fetch', async () => {
 	return fetchCourses();

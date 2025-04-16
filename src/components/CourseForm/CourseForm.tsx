@@ -130,6 +130,7 @@ const CreateCourse = () => {
 			duration: targetCourse.duration,
 			durationInMins: targetCourse.duration,
 			courseAuthors: [],
+			tempAuthorList: authors,
 		};
 		dispatch({ type: 'setField', payload: newInitialState });
 	};
