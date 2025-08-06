@@ -9,22 +9,6 @@ import {
 
 export const coursesInitialState = [] as CourseDataType[];
 
-// export const coursesReducer = (
-// 	state = coursesInitialState,
-// 	action: CoursesAction
-// ) => {
-// 	switch (action.type) {
-// 		case CoursesActionType.SAVE_COURSES:
-// 			return action.payload;
-// 		case CoursesActionType.ADD_COURSE:
-// 			return [...state, action.payload];
-// 		case CoursesActionType.DELETE_COURSE:
-// 			return action.payload;
-// 		default:
-// 			return state;
-// 	}
-// };
-
 const coursesSlice = createSlice({
 	name: 'courses',
 	initialState: coursesInitialState,
